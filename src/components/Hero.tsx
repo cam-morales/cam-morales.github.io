@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { site, ui } from '../content'
 import { useLang } from '../i18n'
 import { Arrow, useGoToSection } from './ui'
+import HeroCanvas from './HeroCanvas'
 
-function useTyped(text: string) {
+function useTyped(text: string, start: boolean) {
   const [out, setOut] = useState('')
   useEffect(() => {
+    if (!start) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setOut(text)
       return
@@ -18,21 +20,20 @@ function useTyped(text: string) {
       if (i >= text.length) clearInterval(id)
     }, 55)
     return () => clearInterval(id)
-  }, [text])
+  }, [text, start])
   return out
 }
 
-export default function Hero() {
+export default function Hero({ ready = true }: { ready?: boolean }) {
   const { t } = useLang()
   const go = useGoToSection()
-  const role = useTyped(t(ui.hero.role))
+  const role = useTyped(t(ui.hero.role), ready)
 
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="iris" />
-        <div className="grain" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/10 via-transparent to-ink" />
+        <HeroCanvas />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-28 md:px-8">
@@ -57,7 +58,7 @@ export default function Hero() {
             href={site.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/25"
           >
             GitHub <Arrow />
           </a>
@@ -65,11 +66,11 @@ export default function Hero() {
             href={site.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/25"
           >
             LinkedIn <Arrow />
           </a>
-          <span className="ml-1 inline-flex items-center gap-2 rounded-full bg-ink/40 px-3 py-1.5 font-mono text-[12px] text-ok backdrop-blur">
+          <span className="ml-1 inline-flex items-center gap-2 rounded-full bg-ink/60 px-3 py-1.5 font-mono text-[12px] text-ok">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-ok" />

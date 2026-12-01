@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type { L } from '../content'
 import { useLang } from '../i18n'
 
@@ -44,8 +44,26 @@ function Pulse({ path, dur = 6, color = C.cyan, delay = 0 }: { path: string; dur
 }
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
+  const ref = useRef<SVGSVGElement>(null)
+  // Las animaciones solo corren mientras el diagrama está en pantalla.
+  useEffect(() => {
+    const svg = ref.current
+    if (!svg) return
+    svg.pauseAnimations()
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        svg.unpauseAnimations()
+        svg.classList.add('diagram-on')
+      } else {
+        svg.pauseAnimations()
+        svg.classList.remove('diagram-on')
+      }
+    })
+    io.observe(svg)
+    return () => io.disconnect()
+  }, [])
   return (
-    <svg viewBox="0 0 640 400" role="img" aria-label={label} className="h-full w-full">
+    <svg ref={ref} viewBox="0 0 640 400" role="img" aria-label={label} className="h-full w-full">
       <defs>
         <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="1" fill="#ffffff12" />

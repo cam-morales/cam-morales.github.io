@@ -56,7 +56,7 @@ export default function ProjectCard({ p, compact }: { p: Project; compact?: bool
 
   return (
     <article
-      className={`group grid overflow-hidden rounded-3xl border border-line bg-panel/80 backdrop-blur transition duration-500 hover:border-white/20 ${
+      className={`group grid overflow-hidden rounded-3xl border border-line bg-panel transition duration-500 hover:border-white/20 ${
         compact ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-[1.45fr_1fr]'
       }`}
     >

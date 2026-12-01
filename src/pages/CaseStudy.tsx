@@ -58,7 +58,7 @@ export default function CaseStudy() {
       </Reveal>
 
       <Reveal className="mt-8">
-        <div className="rounded-3xl border border-line bg-panel/80 p-3 sm:p-4">
+        <div className="rounded-3xl border border-line bg-panel p-3 sm:p-4">
           <ProjectVisual visual={p.visual} />
         </div>
       </Reveal>
@@ -76,7 +76,7 @@ export default function CaseStudy() {
             <h2 className="text-2xl font-bold tracking-tight">{t(cs.steps.title)}</h2>
             <ol className="grid gap-3 sm:grid-cols-2">
               {cs.steps.items.map((s, i) => (
-                <li key={i} className="rounded-2xl border border-line bg-panel/80 p-5">
+                <li key={i} className="rounded-2xl border border-line bg-panel p-5">
                   <p className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')}</p>
                   <p className="mt-2 text-[16px] font-semibold text-white">{t(s.t)}</p>
                   <p className="mt-1.5 text-[14.5px] leading-relaxed text-soft">{t(s.d)}</p>
@@ -105,7 +105,7 @@ export default function CaseStudy() {
             <h2 className="text-2xl font-bold tracking-tight">{t(ui.labels.result)}</h2>
             <div className="grid gap-3 sm:grid-cols-3">
               {cs.result.map((r) => (
-                <div key={r.value + r.label.es} className="rounded-2xl border border-line bg-panel/80 p-5">
+                <div key={r.value + r.label.es} className="rounded-2xl border border-line bg-panel p-5">
                   <p className="text-4xl font-bold tracking-tight text-white">{r.value}</p>
                   <p className="mt-1 text-[14px] text-muted">{t(r.label)}</p>
                 </div>
@@ -129,7 +129,7 @@ export default function CaseStudy() {
       <Reveal className="mt-24">
         <Link
           to={`/proyectos/${next.slug}`}
-          className="group flex items-center justify-between gap-6 rounded-3xl border border-line bg-panel/80 p-8 transition hover:border-white/25"
+          className="group flex items-center justify-between gap-6 rounded-3xl border border-line bg-panel p-8 transition hover:border-white/25"
         >
           <div>
             <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted">{t(ui.labels.next)}</p>

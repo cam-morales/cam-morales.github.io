@@ -65,7 +65,7 @@ export function ButtonLink({ href, children, primary }: { href: string; children
       className={
         primary
           ? 'inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-white/85'
-          : 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:border-white/40 hover:bg-white/10'
+          : 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/40 hover:bg-white/10'
       }
     >
       {children}

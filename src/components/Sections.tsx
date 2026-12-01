@@ -40,7 +40,7 @@ export function Experience() {
       </Reveal>
       {experience.map((e) => (
         <Reveal key={e.company} className="mt-14">
-          <article className="grid gap-8 rounded-3xl border border-line bg-panel/80 p-6 backdrop-blur sm:p-10 lg:grid-cols-[260px_1fr]">
+          <article className="grid gap-8 rounded-3xl border border-line bg-panel p-6 sm:p-10 lg:grid-cols-[260px_1fr]">
             <div>
               <h3 className="text-2xl font-bold tracking-tight">{e.company}</h3>
               <p className="mt-1 font-mono text-[13px] text-muted">{t(e.place)}</p>
@@ -183,7 +183,7 @@ export function Stack() {
       <div className={`${wrap} mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
         {stackGroups.map((g, i) => (
           <Reveal key={g.title.es} delay={i * 80} className={i === stackGroups.length - 1 ? 'sm:col-span-2' : ''}>
-            <div className="h-full rounded-2xl border border-line bg-panel/80 p-6 backdrop-blur">
+            <div className="h-full rounded-2xl border border-line bg-panel p-6">
               <h3 className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted">{t(g.title)}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((it) => (
@@ -221,7 +221,7 @@ export function About() {
     <section className={`${wrap} py-24 md:py-32`}>
       <div className="grid gap-4 lg:grid-cols-[1fr_1.6fr]">
         <Reveal className="lg:row-span-2">
-          <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel/80 p-8 backdrop-blur">
+          <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel p-8">
             <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
             <div aria-hidden className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-accent-2/15 blur-3xl" />
             <div className="relative">
@@ -243,7 +243,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="rounded-3xl border border-line bg-panel/80 p-8 backdrop-blur">
+          <div className="rounded-3xl border border-line bg-panel p-8">
             <SectionTitle id="sobre-mi" parts={ui.sections.about} />
             <p className="mt-6 text-[17px] leading-relaxed text-soft">{t(ui.about.text)}</p>
           </div>
@@ -251,7 +251,7 @@ export function About() {
 
         <div className="grid gap-4 md:grid-cols-2">
           <Reveal delay={140}>
-            <div className="h-full rounded-3xl border border-line bg-panel/80 p-7 backdrop-blur">
+            <div className="h-full rounded-3xl border border-line bg-panel p-7">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{t(ui.about.details)}</h3>
               <dl className="mt-4 divide-y divide-line">
                 {ui.about.rows.map((r) => (
@@ -264,7 +264,7 @@ export function About() {
             </div>
           </Reveal>
           <Reveal delay={200}>
-            <div className="h-full rounded-3xl border border-line bg-panel/80 p-7 backdrop-blur">
+            <div className="h-full rounded-3xl border border-line bg-panel p-7">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{t(ui.about.education)}</h3>
               <ul className="mt-4 space-y-5">
                 {education.map((e) => (
@@ -299,7 +299,7 @@ export function Contact() {
   return (
     <section className={`${wrap} pb-32 pt-12`}>
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-panel/80 p-8 backdrop-blur sm:p-14">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-panel p-8 sm:p-14">
           <div aria-hidden className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
           <p id="contacto" className="scroll-mt-28 font-mono text-[12px] uppercase tracking-[0.18em] text-muted">
             {t(ui.nav.contact)}
