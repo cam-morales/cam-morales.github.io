@@ -17,6 +17,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Reserva el espacio de la barra de scroll aunque la intro la oculte: así la
+     página no cambia de ancho (ni da un salto) cuando la intro termina. */
+  scrollbar-gutter: stable;
   background: var(--color-ink);
   color: #f4f4f6;
   -webkit-font-smoothing: antialiased;

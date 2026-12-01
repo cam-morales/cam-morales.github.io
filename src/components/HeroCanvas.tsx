@@ -121,9 +121,16 @@ export default function HeroCanvas() {
 
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(canvas)
+    // Cambiar el tamaño de un canvas WebGL lo borra (queda negro hasta el próximo
+    // cuadro). Por eso solo se redimensiona si el tamaño cambió de verdad y se
+    // vuelve a dibujar en el acto, sin esperar al siguiente cuadro.
     const ro = new ResizeObserver(() => {
+      const w = Math.max(1, Math.round(canvas.clientWidth * scale))
+      const h = Math.max(1, Math.round(canvas.clientHeight * scale))
+      if (w === canvas.width && h === canvas.height) return
       resize()
-      if (reduce) gl.drawArrays(gl.TRIANGLES, 0, 3)
+      gl.uniform1f(uTime, reduce ? 20 : (performance.now() - start) / 1000)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
     })
     ro.observe(canvas)
 

@@ -12,7 +12,6 @@ export const site = {
   timezone: 'America/Bogota',
   // Ruta del retrato en pixel art dentro de /public. Vacío = no se muestra.
   portrait: 'img/tux-gnu-linux.png',
-  avatar: 'img/tux-avatar.png',
 }
 
 export const ui = {
@@ -484,7 +483,7 @@ export const stackGroups: { title: L; note?: L; items: string[] }[] = [
   },
   {
     title: { es: 'Herramientas', en: 'Tools' },
-    items: ['Git', 'GitHub', 'Bruno', 'Postman', 'Claude Code', 'Figma', 'WordPress'],
+    items: ['Git', 'GitHub', 'Bruno', 'Postman', 'Claude Code', 'OpenCode', 'Figma', 'WordPress'],
   },
 ]
 

@@ -16,7 +16,20 @@ export default function Intro({ onDone }: { onDone: () => void }) {
   const [gone, setGone] = useState(false)
 
   useEffect(() => {
-    document.documentElement.style.overflow = 'hidden'
+    // Se bloquea el scroll sin ocultar la barra: si se ocultara, la página
+    // cambiaría de ancho al terminar la intro y daría un salto.
+    const block = (e: Event) => e.preventDefault()
+    const keys = (e: KeyboardEvent) => {
+      if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault()
+    }
+    const unlock = () => {
+      window.removeEventListener('wheel', block)
+      window.removeEventListener('touchmove', block)
+      window.removeEventListener('keydown', keys)
+    }
+    window.addEventListener('wheel', block, { passive: false })
+    window.addEventListener('touchmove', block, { passive: false })
+    window.addEventListener('keydown', keys)
     let i = 0
     const timers: number[] = []
     const id = window.setInterval(() => {
@@ -32,7 +45,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             timers.push(
               window.setTimeout(() => {
                 setGone(true)
-                document.documentElement.style.overflow = ''
+                unlock()
               }, EXIT_MS),
             )
           }, HOLD_MS),
@@ -42,7 +55,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
     return () => {
       clearInterval(id)
       timers.forEach(clearTimeout)
-      document.documentElement.style.overflow = ''
+      unlock()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
