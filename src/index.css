@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-ink: #050507;
+  --color-panel: #0c0c10;
+  --color-line: #23232b;
+  --color-muted: #8a8a96;
+  --color-soft: #b9b9c4;
+  --color-accent: #a78bfa;
+  --color-accent-2: #67e8f9;
+  --color-ok: #4ade80;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+  color: #f4f4f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #a78bfa55;
+}
+
+/* ---------- Portada iridiscente ---------- */
+.iris {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 50% at 20% 30%, #7c6cf0 0%, transparent 60%),
+    radial-gradient(45% 55% at 75% 25%, #3fb8d6 0%, transparent 60%),
+    radial-gradient(50% 50% at 60% 75%, #b26ad8 0%, transparent 60%),
+    radial-gradient(40% 45% at 15% 80%, #4f7fe6 0%, transparent 60%),
+    linear-gradient(120deg, #6f86d8, #8f7ad8 40%, #5aa9cf 70%, #7a6fd6);
+  filter: blur(30px) saturate(1.15);
+  animation: iris-drift 26s ease-in-out infinite alternate;
+}
+.iris::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 46px, #ffffff1c 52px, transparent 64px);
+  mix-blend-mode: overlay;
+  animation: iris-sheen 18s linear infinite;
+}
+@keyframes iris-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) rotate(6deg) scale(1.08); }
+  100% { transform: translate3d(3%, -2%, 0) rotate(-4deg) scale(1.04); }
+}
+@keyframes iris-sheen {
+  to { background-position: 400px 0; }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 6px;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Franja de tecnologías ---------- */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Diagramas ---------- */
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: dash 1.2s linear infinite;
+}
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
