@@ -11,7 +11,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/andresmorales-/',
   timezone: 'America/Bogota',
   // Ruta del retrato en pixel art dentro de /public. Vacío = no se muestra.
-  portrait: 'img/retrato-camilo.png',
+  portrait: 'img/tux-pixel.png',
 }
 
 export const ui = {
@@ -81,7 +81,7 @@ export const ui = {
       { k: { es: 'Busco', en: 'Looking for' }, v: { es: 'Empleo y proyectos freelance', en: 'Full-time roles and freelance projects' } },
     ],
     education: { es: 'Formación', en: 'Education' },
-    portraitAlt: { es: 'Retrato de Camilo Morales en pixel art', en: 'Pixel art portrait of Camilo Morales' },
+    portraitAlt: { es: 'Tux, la mascota de Linux, en pixel art', en: 'Tux, the Linux mascot, in pixel art' },
   },
   contact: {
     title: { es: 'Escríbeme.', en: 'Get in touch.' },
