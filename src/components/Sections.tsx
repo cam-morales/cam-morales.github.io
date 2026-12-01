@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import {
+  siAxios,
+  siBrevo,
   siBruno,
   siClaude,
+  siCss,
   siDocker,
   siFastapi,
   siFigma,
@@ -9,6 +12,13 @@ import {
   siFlask,
   siGit,
   siGithub,
+  siGoogleanalytics,
+  siGooglecalendar,
+  siGooglecloud,
+  siGooglesheets,
+  siGooglesearchconsole,
+  siHtml5,
+  siJavascript,
   siJetpackcompose,
   siKotlin,
   siMysql,
@@ -17,17 +27,20 @@ import {
   siPostman,
   siPython,
   siReact,
+  siShadcnui,
   siSqlalchemy,
+  siSqlite,
   siTailwindcss,
+  siTanstack,
   siTypescript,
   siVite,
   siWordpress,
   type SimpleIcon,
 } from 'simple-icons'
-import { dailyTools, education, experience, moreWork, privateProjects, projects, site, stackGroups, stackProjects, ui } from '../content'
+import { education, experience, moreWork, privateProjects, projects, site, stackGroups, ui } from '../content'
 import { useLang } from '../i18n'
 import ProjectCard from './ProjectCard'
-import { Arrow, Reveal, SectionTitle, Tag, useGoToSection } from './ui'
+import { Arrow, Reveal, SectionTitle, Tag } from './ui'
 
 const wrap = 'mx-auto max-w-6xl px-5 md:px-8'
 
@@ -127,34 +140,63 @@ export function Projects() {
 
 const iconMap: Record<string, SimpleIcon> = {
   Python: siPython,
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  Kotlin: siKotlin,
+  HTML: siHtml5,
+  CSS: siCss,
   FastAPI: siFastapi,
   Flask: siFlask,
   SQLAlchemy: siSqlalchemy,
   MySQL: siMysql,
+  SQLite: siSqlite,
+  Firebase: siFirebase,
   React: siReact,
-  TypeScript: siTypescript,
   Vite: siVite,
   'Tailwind CSS': siTailwindcss,
+  TanStack: siTanstack,
+  'shadcn/ui': siShadcnui,
+  Axios: siAxios,
+  'Jetpack Compose': siJetpackcompose,
+  'Google Calendar API': siGooglecalendar,
+  'Google Cloud Run': siGooglecloud,
+  'Google Sheets': siGooglesheets,
+  Docker: siDocker,
   n8n: siN8n,
   OpenRouter: siOpenrouter,
-  'Claude Code': siClaude,
-  Kotlin: siKotlin,
-  'Jetpack Compose': siJetpackcompose,
+  'Google Analytics': siGoogleanalytics,
+  'Search Console': siGooglesearchconsole,
+  Brevo: siBrevo,
   Git: siGit,
   GitHub: siGithub,
-  Docker: siDocker,
   Bruno: siBruno,
   Postman: siPostman,
-  Firebase: siFirebase,
-  WordPress: siWordpress,
+  'Claude Code': siClaude,
   Figma: siFigma,
+  WordPress: siWordpress,
+}
+
+// Color de marca; si es muy oscuro para el fondo negro, se aclara.
+function brandColor(hex: string) {
+  const n = parseInt(hex, 16)
+  const r = (n >> 16) & 255
+  const g = (n >> 8) & 255
+  const b = n & 255
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+  return lum < 0.28 ? '#e6e8ee' : `#${hex}`
 }
 
 function Icon({ name, className = '' }: { name: string; className?: string }) {
   const ic = iconMap[name]
-  if (!ic) return null
+  if (!ic) {
+    return (
+      <span aria-hidden className={`${className} grid place-items-center rounded-[5px] bg-white/10 font-mono text-[11px] font-semibold text-white/80`}>
+        {name[0]}
+      </span>
+    )
+  }
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" role="img" aria-label={ic.title}>
+    <svg viewBox="0 0 24 24" className={className} fill={brandColor(ic.hex)} aria-hidden>
       <path d={ic.path} />
     </svg>
   )
@@ -162,67 +204,36 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
 
 export function Stack() {
   const { t } = useLang()
-  const label = (l: string | { es: string; en: string }) => (typeof l === 'string' ? l : t(l))
   return (
     <section className={`${wrap} py-24 md:py-32`}>
       <Reveal>
         <SectionTitle id="stack" parts={ui.sections.stack} />
+        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-soft">{t(ui.stackIntro)}</p>
       </Reveal>
-      <Reveal className="mt-14">
-        <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
-          <table className="w-full min-w-[760px] border-collapse text-left">
-            <thead>
-              <tr className="border-b border-line">
-                <th className="sticky left-0 bg-panel px-6 py-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-muted">
-                  {t(ui.labels.tech)}
-                </th>
-                {stackProjects.map((p) => (
-                  <th key={p.key} className="px-3 py-4 text-center font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-muted">
-                    {label(p.label)}
-                  </th>
+      <div className="mt-14 border-t border-line">
+        {stackGroups.map((g, i) => (
+          <Reveal key={g.title.es}>
+            <div className="grid gap-5 border-b border-line py-8 md:grid-cols-[260px_1fr] md:gap-10">
+              <div>
+                <p className="font-mono text-[12px] text-accent-2">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-1 text-xl font-semibold tracking-tight text-white">{t(g.title)}</h3>
+                <p className="mt-1 text-[14px] text-muted">{t(g.note)}</p>
+              </div>
+              <ul className="flex flex-wrap content-start gap-2.5">
+                {g.items.map((n) => (
+                  <li
+                    key={n}
+                    className="inline-flex items-center gap-2.5 rounded-xl border border-line bg-panel px-4 py-2.5 text-[15px] font-medium text-white transition-colors hover:border-white/25"
+                  >
+                    <Icon name={n} className="h-[18px] w-[18px] shrink-0" />
+                    {n}
+                  </li>
                 ))}
-              </tr>
-            </thead>
-            {stackGroups.map((g) => (
-              <tbody key={g.title.es}>
-                <tr>
-                  <td colSpan={stackProjects.length + 1} className="sticky left-0 bg-panel px-6 pb-2 pt-6 font-mono text-[12px] text-accent">
-                    {t(g.title)}
-                  </td>
-                </tr>
-                {g.items.map((it) => (
-                  <tr key={it.name} className="border-t border-line/60 transition-colors hover:bg-white/[0.025]">
-                    <th scope="row" className="sticky left-0 bg-panel px-6 py-3 text-[15px] font-medium text-white">
-                      <span className="inline-flex items-center gap-3">
-                        <Icon name={it.name} className="h-[18px] w-[18px] text-white/55" />
-                        {it.name}
-                      </span>
-                    </th>
-                    {stackProjects.map((p) => (
-                      <td key={p.key} className="px-3 py-3 text-center">
-                        {it.in.includes(p.key) ? (
-                          <span className="inline-block h-2.5 w-2.5 rounded-full bg-accent-2 shadow-[0_0_10px] shadow-accent-2/60" aria-label="✓" />
-                        ) : (
-                          <span className="inline-block h-1 w-1 rounded-full bg-white/15" aria-hidden />
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-        </div>
-        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-soft">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.labels.daily)}</span>
-          {dailyTools.map((n) => (
-            <span key={n} className="inline-flex items-center gap-2">
-              <Icon name={n} className="h-4 w-4 text-white/50" />
-              {n}
-            </span>
-          ))}
-        </p>
-      </Reveal>
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }
@@ -355,18 +366,10 @@ export function Contact() {
 
 export function Footer() {
   const { t } = useLang()
-  const go = useGoToSection()
-  const links: [string, { es: string; en: string }][] = [
-    ['experiencia', ui.nav.experience],
-    ['proyectos', ui.nav.projects],
-    ['stack', ui.nav.stack],
-    ['sobre-mi', ui.nav.about],
-    ['contacto', ui.nav.contact],
-  ]
   return (
     <footer className="relative border-t border-line bg-[#07080a]">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-2/70 to-transparent" />
-      <div className={`${wrap} grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]`}>
+      <div className={`${wrap} flex flex-col gap-10 py-14 sm:flex-row sm:items-start sm:justify-between`}>
         <div className="flex items-start gap-4">
           <img src={site.portrait} alt="" className="h-14 w-14 rounded-xl border border-line [image-rendering:pixelated]" />
           <div>
@@ -377,18 +380,6 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <nav aria-label={t(ui.footer.sections)}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.footer.sections)}</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px]">
-            {links.map(([id, l]) => (
-              <li key={id}>
-                <button onClick={() => go(id)} className="text-soft transition hover:text-white">
-                  {t(l)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.footer.elsewhere)}</p>
           <ul className="mt-4 space-y-2 text-[15px]">
@@ -407,7 +398,7 @@ export function Footer() {
       </div>
       <div className={`${wrap} flex flex-col gap-3 border-t border-line py-6 font-mono text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between`}>
         <span>
-          © {new Date().getFullYear()} {site.name} · {t(ui.footer.rights)}
+          © {new Date().getFullYear()} {site.name}
         </span>
         <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="text-left transition hover:text-white">
           ↑ {t(ui.labels.backToTop)}

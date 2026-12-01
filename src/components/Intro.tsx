@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { site } from '../content'
 
-// Animación de entrada: tres paneles oscuros con el nombre escribiéndose en el
+// Animación de entrada: tres paneles azul noche con el nombre escribiéndose en el
 // centro y una barra de progreso; luego los paneles suben uno tras otro.
 // Se muestra una vez por sesión del navegador.
 
@@ -54,8 +54,14 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="relative h-full flex-1 bg-[#1c1c20] will-change-transform"
+          className="relative h-full flex-1 will-change-transform"
           style={{
+            // Un solo degradado azul repartido entre los tres paneles: cada uno
+            // muestra su tercio, así se ve continuo hasta que suben.
+            backgroundImage:
+              'radial-gradient(ellipse 30% 45% at 50% 48%, rgba(59,130,246,0.38), transparent 70%), linear-gradient(165deg, #060d1f 0%, #0b1a3d 50%, #0a2547 100%)',
+            backgroundSize: '300% 100%',
+            backgroundPosition: `${i * 50}% 0`,
             margin: '0 -2px',
             transform: exiting ? 'translateY(-100%)' : 'translateY(0)',
             transition: `transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) ${i * 0.12}s`,
@@ -63,14 +69,14 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           }}
         >
           {i === 1 && (
-            <span className="caret absolute inset-0 flex items-center justify-center whitespace-nowrap text-[clamp(1.4rem,4vw,2.6rem)] font-medium tracking-tight text-white">
+            <span className="caret after:!bg-[#60a5fa] absolute inset-0 flex items-center justify-center whitespace-nowrap text-[clamp(1.4rem,4vw,2.6rem)] font-medium tracking-tight text-white">
               {typed}
             </span>
           )}
         </div>
       ))}
       <div
-        className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-accent to-accent-2"
+        className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-[#3b82f6] via-[#38bdf8] to-accent-2 shadow-[0_0_12px_rgba(59,130,246,0.7)]"
         style={{
           animation: `intro-bar ${total}ms linear forwards`,
           opacity: exiting ? 0 : 1,

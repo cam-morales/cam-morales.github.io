@@ -90,10 +90,12 @@ export const ui = {
       en: "I'm in Bogotá, Colombia (UTC-5). I reply to job opportunities and freelance projects.",
     },
   },
+  stackIntro: {
+    es: 'Estas son las tecnologías y herramientas que he usado en proyectos reales, ordenadas por área.',
+    en: "These are the technologies and tools I've used in real projects, grouped by area.",
+  },
   footer: {
-    rights: { es: 'Hecho con React, TypeScript y Tailwind.', en: 'Built with React, TypeScript and Tailwind.' },
     role: { es: 'Desarrollador Full Stack · Bogotá, Colombia', en: 'Full Stack Developer · Bogotá, Colombia' },
-    sections: { es: 'Secciones', en: 'Sections' },
     elsewhere: { es: 'En otros sitios', en: 'Elsewhere' },
   },
 }
@@ -442,63 +444,49 @@ export const moreWork: { title: L; body: L }[] = [
   },
 ]
 
-// Matriz de tecnologías: cada fila marca solo los proyectos donde se usó.
-export const stackProjects = [
-  { key: 'dapsite', label: 'dapsite' },
-  { key: 'aco', label: 'Grupo ACO' },
-  { key: 'plataforma', label: { es: 'Plataforma', en: 'Platform' } },
-  { key: 'agente', label: { es: 'Agente n8n', en: 'n8n agent' } },
-  { key: 'finanzas', label: 'FinanzasApp' },
-  { key: 'portafolio', label: { es: 'Portafolio', en: 'Portfolio' } },
-] as const
-
-export type StackKey = (typeof stackProjects)[number]['key']
-
-export const stackGroups: { title: L; items: { name: string; in: StackKey[] }[] }[] = [
+// Tecnologías y herramientas que he usado en proyectos reales, por categoría.
+export const stackGroups: { title: L; note: L; items: string[] }[] = [
   {
-    title: { es: 'Backend', en: 'Backend' },
-    items: [
-      { name: 'Python', in: ['dapsite', 'aco', 'plataforma'] },
-      { name: 'FastAPI', in: ['dapsite', 'aco'] },
-      { name: 'Flask', in: ['plataforma'] },
-      { name: 'SQLAlchemy', in: ['dapsite', 'aco'] },
-      { name: 'MySQL', in: ['dapsite', 'aco'] },
-      { name: 'Firebase', in: ['plataforma'] },
-    ],
+    title: { es: 'Lenguajes', en: 'Languages' },
+    note: { es: 'Con los que escribo el código.', en: 'What I write code in.' },
+    items: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'HTML', 'CSS'],
+  },
+  {
+    title: { es: 'Backend y datos', en: 'Backend & data' },
+    note: { es: 'APIs, modelos y bases de datos.', en: 'APIs, models and databases.' },
+    items: ['FastAPI', 'Flask', 'SQLAlchemy', 'Alembic', 'MySQL', 'SQLite', 'Firebase'],
   },
   {
     title: { es: 'Frontend', en: 'Frontend' },
-    items: [
-      { name: 'React', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
-      { name: 'TypeScript', in: ['dapsite', 'aco', 'portafolio'] },
-      { name: 'Vite', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
-      { name: 'Tailwind CSS', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
-    ],
-  },
-  {
-    title: { es: 'Automatización e IA', en: 'Automation & AI' },
-    items: [
-      { name: 'n8n', in: ['agente'] },
-      { name: 'Apify', in: ['agente'] },
-      { name: 'OpenRouter', in: ['agente'] },
-      { name: 'Claude Code', in: ['dapsite', 'portafolio'] },
-    ],
+    note: { es: 'Interfaces web y paneles.', en: 'Web interfaces and dashboards.' },
+    items: ['React', 'Vite', 'Tailwind CSS', 'TanStack', 'shadcn/ui', 'Axios'],
   },
   {
     title: { es: 'Mobile', en: 'Mobile' },
-    items: [
-      { name: 'Kotlin', in: ['finanzas'] },
-      { name: 'Jetpack Compose', in: ['finanzas'] },
-      { name: 'Room', in: ['finanzas'] },
-    ],
+    note: { es: 'Apps nativas para Android.', en: 'Native Android apps.' },
+    items: ['Jetpack Compose', 'Room'],
   },
   {
-    title: { es: 'Despliegue', en: 'Deployment' },
-    items: [{ name: 'Docker', in: ['plataforma'] }],
+    title: { es: 'Integraciones y despliegue', en: 'Integrations & deployment' },
+    note: { es: 'Servicios externos y contenedores.', en: 'External services and containers.' },
+    items: ['Amazon SES', 'Google Calendar API', 'Docker', 'Google Cloud Run'],
+  },
+  {
+    title: { es: 'Automatización e IA', en: 'Automation & AI' },
+    note: { es: 'Flujos y agentes.', en: 'Workflows and agents.' },
+    items: ['n8n', 'Apify', 'OpenRouter', 'Google Sheets'],
+  },
+  {
+    title: { es: 'Marketing y analítica', en: 'Marketing & analytics' },
+    note: { es: 'Correos, landings y medición.', en: 'Emails, landing pages and tracking.' },
+    items: ['Google Analytics', 'Search Console', 'Sendy', 'Brevo', 'Connectif'],
+  },
+  {
+    title: { es: 'Herramientas', en: 'Tools' },
+    note: { es: 'Mi día a día.', en: 'My day to day.' },
+    items: ['Git', 'GitHub', 'Bruno', 'Postman', 'Claude Code', 'Figma', 'WordPress'],
   },
 ]
-
-export const dailyTools = ['Git', 'GitHub', 'Bruno', 'Postman', 'WordPress', 'Figma']
 
 export const education: { title: L; org: string; meta: L }[] = [
   {
