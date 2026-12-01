@@ -264,7 +264,7 @@ export function About() {
                 <img
                   src={site.portrait}
                   alt={t(ui.about.portraitAlt)}
-                  className="aspect-square w-full rounded-xl [image-rendering:pixelated]"
+                  className="w-full rounded-xl [image-rendering:pixelated]"
                 />
               </div>
             ) : (
@@ -371,7 +371,7 @@ export function Footer() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-2/70 to-transparent" />
       <div className={`${wrap} flex flex-col gap-10 py-14 sm:flex-row sm:items-start sm:justify-between`}>
         <div className="flex items-start gap-4">
-          <img src={site.portrait} alt="" className="h-14 w-14 rounded-xl border border-line [image-rendering:pixelated]" />
+          <img src={site.avatar} alt="" className="h-14 w-14 rounded-xl border border-line [image-rendering:pixelated]" />
           <div>
             <p className="text-lg font-semibold text-white">{site.name}</p>
             <p className="mt-1 text-[14px] text-muted">{t(ui.footer.role)}</p>
