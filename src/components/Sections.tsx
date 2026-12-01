@@ -24,10 +24,10 @@ import {
   siWordpress,
   type SimpleIcon,
 } from 'simple-icons'
-import { education, experience, moreWork, privateProjects, projects, site, stackGroups, ui } from '../content'
+import { dailyTools, education, experience, moreWork, privateProjects, projects, site, stackGroups, stackProjects, ui } from '../content'
 import { useLang } from '../i18n'
 import ProjectCard from './ProjectCard'
-import { Arrow, Reveal, SectionTitle, Tag } from './ui'
+import { Arrow, Reveal, SectionTitle, Tag, useGoToSection } from './ui'
 
 const wrap = 'mx-auto max-w-6xl px-5 md:px-8'
 
@@ -162,41 +162,66 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
 
 export function Stack() {
   const { t } = useLang()
+  const label = (l: string | { es: string; en: string }) => (typeof l === 'string' ? l : t(l))
   return (
     <section className={`${wrap} py-24 md:py-32`}>
       <Reveal>
         <SectionTitle id="stack" parts={ui.sections.stack} />
       </Reveal>
       <Reveal className="mt-14">
-        <div className="hidden grid-cols-[64px_220px_1fr_240px] gap-6 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted md:grid">
-          <span>#</span>
-          <span>{t(ui.labels.area)}</span>
-          <span>{t(ui.labels.stack)}</span>
-          <span>{t(ui.labels.usedIn)}</span>
-        </div>
-        <ol className="border-t border-line">
-          {stackGroups.map((g, i) => (
-            <li
-              key={g.title.es}
-              className="grid gap-4 border-b border-line py-8 transition-colors hover:bg-white/[0.02] md:grid-cols-[64px_220px_1fr_240px] md:gap-6"
-            >
-              <span className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="text-2xl font-bold tracking-tight text-white">{t(g.title)}</h3>
-              <ul className="flex flex-wrap gap-x-6 gap-y-3">
-                {g.items.map((it) => (
-                  <li key={it} className="inline-flex items-center gap-2 text-[15px] text-white/85">
-                    <Icon name={it} className="h-[18px] w-[18px] text-white/55" />
-                    {it}
-                  </li>
+        <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
+          <table className="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="sticky left-0 bg-panel px-6 py-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-muted">
+                  {t(ui.labels.tech)}
+                </th>
+                {stackProjects.map((p) => (
+                  <th key={p.key} className="px-3 py-4 text-center font-mono text-[11px] font-normal uppercase tracking-[0.12em] text-muted">
+                    {label(p.label)}
+                  </th>
                 ))}
-              </ul>
-              <p className="text-[14px] leading-relaxed text-muted">
-                <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/35 md:hidden">{t(ui.labels.usedIn)}:</span>
-                {t(g.usedIn)}
-              </p>
-            </li>
+              </tr>
+            </thead>
+            {stackGroups.map((g) => (
+              <tbody key={g.title.es}>
+                <tr>
+                  <td colSpan={stackProjects.length + 1} className="sticky left-0 bg-panel px-6 pb-2 pt-6 font-mono text-[12px] text-accent">
+                    {t(g.title)}
+                  </td>
+                </tr>
+                {g.items.map((it) => (
+                  <tr key={it.name} className="border-t border-line/60 transition-colors hover:bg-white/[0.025]">
+                    <th scope="row" className="sticky left-0 bg-panel px-6 py-3 text-[15px] font-medium text-white">
+                      <span className="inline-flex items-center gap-3">
+                        <Icon name={it.name} className="h-[18px] w-[18px] text-white/55" />
+                        {it.name}
+                      </span>
+                    </th>
+                    {stackProjects.map((p) => (
+                      <td key={p.key} className="px-3 py-3 text-center">
+                        {it.in.includes(p.key) ? (
+                          <span className="inline-block h-2.5 w-2.5 rounded-full bg-accent-2 shadow-[0_0_10px] shadow-accent-2/60" aria-label="✓" />
+                        ) : (
+                          <span className="inline-block h-1 w-1 rounded-full bg-white/15" aria-hidden />
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-soft">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.labels.daily)}</span>
+          {dailyTools.map((n) => (
+            <span key={n} className="inline-flex items-center gap-2">
+              <Icon name={n} className="h-4 w-4 text-white/50" />
+              {n}
+            </span>
           ))}
-        </ol>
+        </p>
       </Reveal>
     </section>
   )
@@ -330,45 +355,63 @@ export function Contact() {
 
 export function Footer() {
   const { t } = useLang()
+  const go = useGoToSection()
+  const links: [string, { es: string; en: string }][] = [
+    ['experiencia', ui.nav.experience],
+    ['proyectos', ui.nav.projects],
+    ['stack', ui.nav.stack],
+    ['sobre-mi', ui.nav.about],
+    ['contacto', ui.nav.contact],
+  ]
   return (
-    <footer className="rounded-t-[2rem] bg-[#f4f4f6] text-ink">
-      <div className={`${wrap} flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between`}>
-        <div>
-          <p className="text-[clamp(2.6rem,8vw,6rem)] font-bold leading-[0.9] tracking-[-0.05em]">
-            Camilo
-            <br />
-            Morales.
-          </p>
-          <p className="mt-5 font-mono text-[12px] text-black/50">{t(ui.footer.rights)}</p>
+    <footer className="relative border-t border-line bg-[#07080a]">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-2/70 to-transparent" />
+      <div className={`${wrap} grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]`}>
+        <div className="flex items-start gap-4">
+          <img src={site.portrait} alt="" className="h-14 w-14 rounded-xl border border-line [image-rendering:pixelated]" />
+          <div>
+            <p className="text-lg font-semibold text-white">{site.name}</p>
+            <p className="mt-1 text-[14px] text-muted">{t(ui.footer.role)}</p>
+            <a href={`mailto:${site.email}`} className="mt-4 inline-block font-mono text-[13px] text-accent-2 hover:underline">
+              {site.email}
+            </a>
+          </div>
         </div>
-        <div className="flex items-end gap-10">
-          <ul className="space-y-1.5 text-[17px]">
+        <nav aria-label={t(ui.footer.sections)}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.footer.sections)}</p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px]">
+            {links.map(([id, l]) => (
+              <li key={id}>
+                <button onClick={() => go(id)} className="text-soft transition hover:text-white">
+                  {t(l)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.footer.elsewhere)}</p>
+          <ul className="mt-4 space-y-2 text-[15px]">
             <li>
-              <a className="hover:underline" href={site.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
+              <a className="inline-flex items-center gap-2 text-soft transition hover:text-white" href={site.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <Arrow />
               </a>
             </li>
             <li>
-              <a className="hover:underline" href={site.github} target="_blank" rel="noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a className="hover:underline" href={`mailto:${site.email}`}>
-                Email
+              <a className="inline-flex items-center gap-2 text-soft transition hover:text-white" href={site.github} target="_blank" rel="noreferrer">
+                GitHub <Arrow />
               </a>
             </li>
           </ul>
-          <button
-            onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label={t(ui.labels.backToTop)}
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-ink text-white transition hover:scale-105"
-          >
-            <svg viewBox="0 0 20 20" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
         </div>
+      </div>
+      <div className={`${wrap} flex flex-col gap-3 border-t border-line py-6 font-mono text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between`}>
+        <span>
+          © {new Date().getFullYear()} {site.name} · {t(ui.footer.rights)}
+        </span>
+        <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="text-left transition hover:text-white">
+          ↑ {t(ui.labels.backToTop)}
+        </button>
       </div>
     </footer>
   )

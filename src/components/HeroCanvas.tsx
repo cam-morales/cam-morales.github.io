@@ -28,11 +28,11 @@ void main() {
   float v = sin(p.x + p.y) * 0.5 + 0.5;
   float w = sin(p.x * 0.7 - p.y * 1.2 + t) * 0.5 + 0.5;
 
-  // Paleta lavanda, azul y cian.
-  vec3 lav  = vec3(0.56, 0.52, 0.92);
-  vec3 blue = vec3(0.32, 0.45, 0.90);
-  vec3 cyan = vec3(0.30, 0.75, 0.86);
-  vec3 vio  = vec3(0.62, 0.36, 0.86);
+  // Paleta aguamarina: verde agua, turquesa, menta y un toque de azul.
+  vec3 lav  = vec3(0.22, 0.62, 0.64);
+  vec3 blue = vec3(0.16, 0.44, 0.56);
+  vec3 cyan = vec3(0.46, 0.88, 0.80);
+  vec3 vio  = vec3(0.60, 0.94, 0.86);
   vec3 col = mix(lav, blue, smoothstep(0.1, 0.9, v));
   col = mix(col, cyan, smoothstep(0.55, 1.0, w) * 0.7);
   col = mix(col, vio, smoothstep(0.75, 1.0, v * w) * 0.8);
@@ -127,7 +127,7 @@ export default function HeroCanvas() {
   return (
     <>
       {/* Respaldo si el navegador no tiene WebGL */}
-      <div className="absolute inset-0 bg-[linear-gradient(120deg,#6f86d8,#8f7ad8_40%,#5aa9cf_70%,#7a6fd6)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(120deg,#2f8f93,#3aa59b_40%,#6fd6c4_70%,#2a7090)]" />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
     </>
   )

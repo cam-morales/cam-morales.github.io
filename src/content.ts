@@ -11,7 +11,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/andresmorales-/',
   timezone: 'America/Bogota',
   // Ruta del retrato en pixel art dentro de /public. Vacío = no se muestra.
-  portrait: '',
+  portrait: 'img/retrato-pixel.png',
 }
 
 export const ui = {
@@ -65,6 +65,8 @@ export const ui = {
     localTime: { es: 'Hora en Bogotá', en: 'Time in Bogotá' },
     usedIn: { es: 'Dónde lo usé', en: 'Where I used it' },
     area: { es: 'Área', en: 'Area' },
+    daily: { es: 'En el día a día', en: 'Day to day' },
+    tech: { es: 'Tecnología', en: 'Technology' },
   },
   about: {
     text: {
@@ -90,6 +92,9 @@ export const ui = {
   },
   footer: {
     rights: { es: 'Hecho con React, TypeScript y Tailwind.', en: 'Built with React, TypeScript and Tailwind.' },
+    role: { es: 'Desarrollador Full Stack · Bogotá, Colombia', en: 'Full Stack Developer · Bogotá, Colombia' },
+    sections: { es: 'Secciones', en: 'Sections' },
+    elsewhere: { es: 'En otros sitios', en: 'Elsewhere' },
   },
 }
 
@@ -437,33 +442,63 @@ export const moreWork: { title: L; body: L }[] = [
   },
 ]
 
-export const stackGroups: { title: L; items: string[]; usedIn: L }[] = [
+// Matriz de tecnologías: cada fila marca solo los proyectos donde se usó.
+export const stackProjects = [
+  { key: 'dapsite', label: 'dapsite' },
+  { key: 'aco', label: 'Grupo ACO' },
+  { key: 'plataforma', label: { es: 'Plataforma', en: 'Platform' } },
+  { key: 'agente', label: { es: 'Agente n8n', en: 'n8n agent' } },
+  { key: 'finanzas', label: 'FinanzasApp' },
+  { key: 'portafolio', label: { es: 'Portafolio', en: 'Portfolio' } },
+] as const
+
+export type StackKey = (typeof stackProjects)[number]['key']
+
+export const stackGroups: { title: L; items: { name: string; in: StackKey[] }[] }[] = [
   {
     title: { es: 'Backend', en: 'Backend' },
-    items: ['Python', 'FastAPI', 'Flask', 'SQLAlchemy', 'MySQL', 'APIs REST'],
-    usedIn: { es: 'dapsite, portal de Grupo ACO, plataforma interna', en: 'dapsite, Grupo ACO portal, internal platform' },
+    items: [
+      { name: 'Python', in: ['dapsite', 'aco', 'plataforma'] },
+      { name: 'FastAPI', in: ['dapsite', 'aco'] },
+      { name: 'Flask', in: ['plataforma'] },
+      { name: 'SQLAlchemy', in: ['dapsite', 'aco'] },
+      { name: 'MySQL', in: ['dapsite', 'aco'] },
+      { name: 'Firebase', in: ['plataforma'] },
+    ],
   },
   {
     title: { es: 'Frontend', en: 'Frontend' },
-    items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    usedIn: { es: 'dapsite, portal de Grupo ACO, plataforma interna, este portafolio', en: 'dapsite, Grupo ACO portal, internal platform, this portfolio' },
+    items: [
+      { name: 'React', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
+      { name: 'TypeScript', in: ['dapsite', 'aco', 'portafolio'] },
+      { name: 'Vite', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
+      { name: 'Tailwind CSS', in: ['dapsite', 'aco', 'plataforma', 'portafolio'] },
+    ],
   },
   {
     title: { es: 'Automatización e IA', en: 'Automation & AI' },
-    items: ['n8n', 'Apify', 'OpenRouter', 'Claude Code'],
-    usedIn: { es: 'Agente de prospección, desarrollo de dapsite', en: 'Prospecting agent, dapsite development' },
+    items: [
+      { name: 'n8n', in: ['agente'] },
+      { name: 'Apify', in: ['agente'] },
+      { name: 'OpenRouter', in: ['agente'] },
+      { name: 'Claude Code', in: ['dapsite', 'portafolio'] },
+    ],
   },
   {
     title: { es: 'Mobile', en: 'Mobile' },
-    items: ['Kotlin', 'Jetpack Compose', 'Room'],
-    usedIn: { es: 'FinanzasApp', en: 'FinanzasApp' },
+    items: [
+      { name: 'Kotlin', in: ['finanzas'] },
+      { name: 'Jetpack Compose', in: ['finanzas'] },
+      { name: 'Room', in: ['finanzas'] },
+    ],
   },
   {
-    title: { es: 'Herramientas', en: 'Tools' },
-    items: ['Git', 'GitHub', 'Docker', 'Bruno', 'Postman', 'Firebase', 'WordPress', 'Figma'],
-    usedIn: { es: 'Todos los proyectos', en: 'Every project' },
+    title: { es: 'Despliegue', en: 'Deployment' },
+    items: [{ name: 'Docker', in: ['plataforma'] }],
   },
 ]
+
+export const dailyTools = ['Git', 'GitHub', 'Bruno', 'Postman', 'WordPress', 'Figma']
 
 export const education: { title: L; org: string; meta: L }[] = [
   {
