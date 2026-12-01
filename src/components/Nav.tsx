@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { site, ui } from '../content'
 import { useLang } from '../i18n'
@@ -17,12 +17,28 @@ export default function Nav() {
   const go = useGoToSection()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const bar = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const on = () => setScrolled(scrollY > 40)
-    on()
+    // La línea de progreso se actualiza directo en el DOM (sin re-render) una vez por cuadro.
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setScrolled(scrollY > 40)
+      const max = document.documentElement.scrollHeight - innerHeight
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`
+    }
+    const on = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
     addEventListener('scroll', on, { passive: true })
-    return () => removeEventListener('scroll', on)
+    addEventListener('resize', on)
+    return () => {
+      removeEventListener('scroll', on)
+      removeEventListener('resize', on)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   return (
@@ -71,6 +87,16 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+
+      {/* Línea de progreso de lectura, en el borde inferior del encabezado */}
+      <div
+        ref={bar}
+        aria-hidden
+        className={`absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-accent-2/20 via-accent-2/70 to-accent-2 transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ transform: 'scaleX(0)' }}
+      />
 
       {open && (
         <ul className="border-t border-white/10 px-5 pb-5 md:hidden">

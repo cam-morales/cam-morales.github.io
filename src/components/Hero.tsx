@@ -30,7 +30,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   const role = useTyped(t(ui.hero.role), ready)
 
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+    <section className="relative isolate flex min-h-[calc(100svh/0.9)] items-center overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <HeroCanvas />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />

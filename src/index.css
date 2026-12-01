@@ -20,6 +20,8 @@ html {
   /* Reserva el espacio de la barra de scroll aunque la intro la oculte: así la
      página no cambia de ancho (ni da un salto) cuando la intro termina. */
   scrollbar-gutter: stable;
+  /* Todo el sitio al 90 %: se veía demasiado grande al 100 %. */
+  zoom: 0.9;
   background: var(--color-ink);
   color: #f4f4f6;
   -webkit-font-smoothing: antialiased;
