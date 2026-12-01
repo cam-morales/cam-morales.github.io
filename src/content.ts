@@ -235,8 +235,8 @@ export const privateProjects: Project[] = [
     caseStudy: {
       eyebrow: { es: 'Automatización con IA', en: 'AI automation' },
       period: { es: '2026 · WeAreDataLab', en: '2026 · WeAreDataLab' },
-      access: { es: 'Privado de la empresa', en: 'Company-internal' },
-      runsOn: { es: 'n8n de la empresa', en: 'The company’s n8n' },
+      access: { es: 'Privado', en: 'Private' },
+      runsOn: { es: 'n8n', en: 'n8n' },
       pitch: {
         es: 'Un flujo que busca posibles clientes en LinkedIn, decide con IA quiénes tienen interés real y les deja escrito el primer correo.',
         en: 'A workflow that finds potential clients on LinkedIn, uses AI to decide who shows real interest and leaves the first email written for them.',
@@ -246,8 +246,8 @@ export const privateProjects: Project[] = [
         { value: '0', label: { es: 'búsquedas manuales', en: 'manual searches' } },
       ],
       before: {
-        es: 'Alguien revisaba publicaciones una por una, decidía quién podía necesitar los servicios de la empresa y escribía cada mensaje a mano. Tomaba tiempo cada semana y el resultado dependía de quién lo hiciera.',
-        en: 'Someone went through posts one by one, decided who might need the company’s services and wrote every message by hand. It took time every week and the result depended on who did it.',
+        es: 'Alguien revisaba publicaciones una por una, decidía quién podía necesitar los servicios y escribía cada mensaje a mano. Tomaba tiempo cada semana y el resultado dependía de quién lo hiciera.',
+        en: 'Someone went through posts one by one, decided who might need the services and wrote every message by hand. It took time every week and the result depended on who did it.',
       },
       after: {
         es: 'El flujo corre solo en un horario fijo. Descarta a quien ya se había visto, deja pasar solo a quien muestra interés y guarda cada lead con su correo listo para enviar.',
