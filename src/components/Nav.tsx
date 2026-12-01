@@ -92,7 +92,7 @@ export default function Nav() {
       <div
         ref={bar}
         aria-hidden
-        className={`absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-accent-2/20 via-accent-2/70 to-accent-2 transition-opacity duration-300 ${
+        className={`absolute inset-x-0 -bottom-px h-px origin-left bg-gradient-to-r from-[#1d5f63] to-[#2f9a92] transition-opacity duration-300 ${
           scrolled ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ transform: 'scaleX(0)' }}
