@@ -75,7 +75,6 @@ export default function ProjectCard({ p, compact }: { p: Project; compact?: bool
       <div className="flex flex-col gap-5 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[13px] text-accent">
-            <span className="h-2 w-2 rounded-full bg-accent" />
             {p.lang}
           </span>
           {p.badge && <Badge>{t(ui.labels[p.badge])}</Badge>}
