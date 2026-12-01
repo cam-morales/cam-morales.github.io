@@ -19,7 +19,7 @@ export default function CaseStudy() {
   useEffect(() => {
     if (p) document.title = `${t(p.title)} · Camilo Morales`
     return () => {
-      document.title = 'Camilo Morales · Desarrollador Full Stack'
+      document.title = 'Camilo Morales'
     }
   }, [p, t])
 
