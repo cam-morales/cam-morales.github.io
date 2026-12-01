@@ -445,7 +445,7 @@ export const moreWork: { title: L; body: L }[] = [
 ]
 
 // Tecnologías y herramientas que he usado en proyectos reales, por categoría.
-export const stackGroups: { title: L; note: L; items: string[] }[] = [
+export const stackGroups: { title: L; note?: L; items: string[] }[] = [
   {
     title: { es: 'Lenguajes', en: 'Languages' },
     note: { es: 'Con los que escribo el código.', en: 'What I write code in.' },
@@ -483,7 +483,6 @@ export const stackGroups: { title: L; note: L; items: string[] }[] = [
   },
   {
     title: { es: 'Herramientas', en: 'Tools' },
-    note: { es: 'Mi día a día.', en: 'My day to day.' },
     items: ['Git', 'GitHub', 'Bruno', 'Postman', 'Claude Code', 'Figma', 'WordPress'],
   },
 ]

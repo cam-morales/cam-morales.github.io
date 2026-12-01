@@ -217,7 +217,7 @@ export function Stack() {
               <div>
                 <p className="font-mono text-[12px] text-accent-2">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-white">{t(g.title)}</h3>
-                <p className="mt-1 text-[14px] text-muted">{t(g.note)}</p>
+                {g.note && <p className="mt-1 text-[14px] text-muted">{t(g.note)}</p>}
               </div>
               <ul className="flex flex-wrap content-start gap-2.5">
                 {g.items.map((n) => (
