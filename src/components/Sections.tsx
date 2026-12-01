@@ -266,7 +266,7 @@ export function About() {
                 <img
                   src={site.portrait}
                   alt={t(ui.about.portraitAlt)}
-                  className="w-full rounded-xl [image-rendering:pixelated]"
+                  className="aspect-square w-full rounded-xl [image-rendering:pixelated]"
                 />
               </div>
             ) : (
