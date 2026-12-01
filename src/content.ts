@@ -11,7 +11,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/andresmorales-/',
   timezone: 'America/Bogota',
   // Ruta del retrato en pixel art dentro de /public. Vacío = no se muestra.
-  portrait: 'img/retrato-pixel.png',
+  portrait: 'img/retrato-camilo.png',
 }
 
 export const ui = {

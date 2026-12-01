@@ -99,12 +99,22 @@ export default function HeroCanvas() {
       last = now
       gl.uniform1f(uTime, (now - start) / 1000)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+      show()
+    }
+
+    let shown = false
+    const show = () => {
+      if (!shown) {
+        shown = true
+        canvas.style.opacity = '1'
+      }
     }
 
     resize()
     if (reduce) {
       gl.uniform1f(uTime, 20)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+      show()
     } else {
       raf = requestAnimationFrame(draw)
     }
@@ -128,7 +138,7 @@ export default function HeroCanvas() {
     <>
       {/* Respaldo si el navegador no tiene WebGL */}
       <div className="absolute inset-0 bg-[linear-gradient(120deg,#2f8f93,#3aa59b_40%,#6fd6c4_70%,#2a7090)]" />
-      <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+      <canvas ref={ref} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500" />
     </>
   )
 }

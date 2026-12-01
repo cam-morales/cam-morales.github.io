@@ -17,6 +17,15 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cam-morales.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Si va a salir la animación de entrada, el fondo arranca en el mismo gris de
+         sus paneles; así no hay un cuadro negro antes de que cargue la app. -->
+    <style>html.pre-intro { background: #1c1c20; }</style>
+    <script>
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('intro-visto'))
+          document.documentElement.classList.add('pre-intro')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

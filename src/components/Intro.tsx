@@ -27,6 +27,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
         timers.push(
           window.setTimeout(() => {
             setExiting(true)
+            document.documentElement.classList.remove('pre-intro')
             onDone()
             timers.push(
               window.setTimeout(() => {
