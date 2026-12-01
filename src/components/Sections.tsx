@@ -4,7 +4,6 @@ import {
   siBrevo,
   siBruno,
   siClaude,
-  siCss,
   siDocker,
   siFastapi,
   siFigma,
@@ -17,7 +16,6 @@ import {
   siGooglecloud,
   siGooglesheets,
   siGooglesearchconsole,
-  siHtml5,
   siJavascript,
   siJetpackcompose,
   siKotlin,
@@ -25,7 +23,6 @@ import {
   siN8n,
   siOpencode,
   siOpenrouter,
-  siPostman,
   siPython,
   siReact,
   siShadcnui,
@@ -144,8 +141,6 @@ const iconMap: Record<string, SimpleIcon> = {
   TypeScript: siTypescript,
   JavaScript: siJavascript,
   Kotlin: siKotlin,
-  HTML: siHtml5,
-  CSS: siCss,
   FastAPI: siFastapi,
   Flask: siFlask,
   SQLAlchemy: siSqlalchemy,
@@ -171,7 +166,6 @@ const iconMap: Record<string, SimpleIcon> = {
   Git: siGit,
   GitHub: siGithub,
   Bruno: siBruno,
-  Postman: siPostman,
   'Claude Code': siClaude,
   OpenCode: siOpencode,
   Figma: siFigma,
@@ -397,10 +391,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className={`${wrap} flex flex-col gap-3 border-t border-line py-6 font-mono text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between`}>
-        <span>
-          © {new Date().getFullYear()} {site.name}
-        </span>
+      <div className={`${wrap} flex justify-end border-t border-line py-6 font-mono text-[12px] text-muted`}>
         <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="text-left transition hover:text-white">
           ↑ {t(ui.labels.backToTop)}
         </button>
