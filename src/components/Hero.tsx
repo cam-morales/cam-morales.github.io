@@ -70,13 +70,6 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           >
             LinkedIn <Arrow />
           </a>
-          <span className="ml-1 inline-flex items-center gap-2 rounded-full bg-ink/60 px-3 py-1.5 font-mono text-[12px] text-ok">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ok opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-ok" />
-            </span>
-            {t(ui.hero.available)}
-          </span>
         </div>
       </div>
     </section>

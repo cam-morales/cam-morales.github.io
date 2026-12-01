@@ -162,41 +162,42 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
 
 export function Stack() {
   const { t } = useLang()
-  const all = stackGroups.flatMap((g) => g.items).filter((n) => iconMap[n])
   return (
-    <section className="py-24 md:py-32">
-      <div className={wrap}>
-        <Reveal>
-          <SectionTitle id="stack" parts={ui.sections.stack} />
-        </Reveal>
-      </div>
-      <Reveal className="marquee mt-14 overflow-hidden border-y border-line py-8">
-        <div className="marquee-track flex w-max gap-14 pr-14">
-          {[...all, ...all].map((n, i) => (
-            <div key={i} className="flex items-center gap-3 text-white/45 transition hover:text-white" aria-hidden={i >= all.length}>
-              <Icon name={n} className="h-8 w-8" />
-              <span className="font-mono text-[13px]">{n}</span>
-            </div>
-          ))}
-        </div>
+    <section className={`${wrap} py-24 md:py-32`}>
+      <Reveal>
+        <SectionTitle id="stack" parts={ui.sections.stack} />
       </Reveal>
-      <div className={`${wrap} mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
-        {stackGroups.map((g, i) => (
-          <Reveal key={g.title.es} delay={i * 80} className={i === stackGroups.length - 1 ? 'sm:col-span-2' : ''}>
-            <div className="h-full rounded-2xl border border-line bg-panel p-6">
-              <h3 className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted">{t(g.title)}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
+      <Reveal className="mt-14">
+        <div className="hidden grid-cols-[64px_220px_1fr_240px] gap-6 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted md:grid">
+          <span>#</span>
+          <span>{t(ui.labels.area)}</span>
+          <span>{t(ui.labels.stack)}</span>
+          <span>{t(ui.labels.usedIn)}</span>
+        </div>
+        <ol className="border-t border-line">
+          {stackGroups.map((g, i) => (
+            <li
+              key={g.title.es}
+              className="grid gap-4 border-b border-line py-8 transition-colors hover:bg-white/[0.02] md:grid-cols-[64px_220px_1fr_240px] md:gap-6"
+            >
+              <span className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="text-2xl font-bold tracking-tight text-white">{t(g.title)}</h3>
+              <ul className="flex flex-wrap gap-x-6 gap-y-3">
                 {g.items.map((it) => (
-                  <li key={it} className="inline-flex items-center gap-2 rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-[14px] text-white">
-                    <Icon name={it} className="h-3.5 w-3.5 text-white/60" />
+                  <li key={it} className="inline-flex items-center gap-2 text-[15px] text-white/85">
+                    <Icon name={it} className="h-[18px] w-[18px] text-white/55" />
                     {it}
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+              <p className="text-[14px] leading-relaxed text-muted">
+                <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/35 md:hidden">{t(ui.labels.usedIn)}:</span>
+                {t(g.usedIn)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </section>
   )
 }
@@ -216,67 +217,67 @@ function useClock() {
 
 export function About() {
   const { t } = useLang()
-  const [h, m, s] = useClock()
+  const [h, m] = useClock()
   return (
     <section className={`${wrap} py-24 md:py-32`}>
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.6fr]">
-        <Reveal className="lg:row-span-2">
-          <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel p-8">
-            <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
-            <div aria-hidden className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-accent-2/15 blur-3xl" />
-            <div className="relative">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{t(ui.labels.localTime)}</p>
-              <p className="mt-2 font-mono text-5xl font-medium tabular-nums tracking-tight text-white">
-                {h}:{m}
-                <span className="text-2xl text-muted">:{s}</span>
-              </p>
-              <p className="mt-1 font-mono text-[12px] text-muted">UTC−5</p>
-            </div>
-            <div className="relative">
-              <p className="text-3xl font-bold leading-tight tracking-tight text-white">{site.name}</p>
-              <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-ok/30 bg-ok/10 px-3 py-1 font-mono text-[12px] text-ok">
-                <span className="h-1.5 w-1.5 rounded-full bg-ok" />
-                {t(ui.hero.available)}
+      <div className="grid gap-14 lg:grid-cols-[380px_1fr] lg:gap-20">
+        <Reveal>
+          <figure className="lg:sticky lg:top-28">
+            {site.portrait ? (
+              <div className="overflow-hidden rounded-2xl border border-line bg-panel p-3">
+                <img
+                  src={site.portrait}
+                  alt={t(ui.about.portraitAlt)}
+                  className="aspect-square w-full rounded-xl [image-rendering:pixelated]"
+                />
+              </div>
+            ) : (
+              <div className="flex aspect-square items-end rounded-2xl border border-line bg-[radial-gradient(70%_70%_at_30%_20%,#2a1f55_0%,#0c0c10_70%)] p-8">
+                <p className="text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-white">
+                  Camilo
+                  <br />
+                  Morales.
+                </p>
+              </div>
+            )}
+            <figcaption className="mt-4 flex items-center justify-between font-mono text-[12px] text-muted">
+              <span>Bogotá, Colombia</span>
+              <span className="tabular-nums">
+                {h}:{m} · UTC−5
               </span>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="rounded-3xl border border-line bg-panel p-8">
+        <div>
+          <Reveal>
             <SectionTitle id="sobre-mi" parts={ui.sections.about} />
-            <p className="mt-6 text-[17px] leading-relaxed text-soft">{t(ui.about.text)}</p>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <Reveal delay={140}>
-            <div className="h-full rounded-3xl border border-line bg-panel p-7">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{t(ui.about.details)}</h3>
-              <dl className="mt-4 divide-y divide-line">
-                {ui.about.rows.map((r) => (
-                  <div key={r.k.es} className="flex justify-between gap-4 py-3 text-[14px]">
-                    <dt className="text-muted">{t(r.k)}</dt>
-                    <dd className="text-right font-medium text-white">{t(r.v)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-soft">{t(ui.about.text)}</p>
           </Reveal>
-          <Reveal delay={200}>
-            <div className="h-full rounded-3xl border border-line bg-panel p-7">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{t(ui.about.education)}</h3>
-              <ul className="mt-4 space-y-5">
-                {education.map((e) => (
-                  <li key={e.title.es}>
-                    <p className="text-[15px] font-semibold leading-snug text-white">{t(e.title)}</p>
-                    <p className="mt-1 font-mono text-[12px] text-muted">
-                      {e.org} · {t(e.meta)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+
+          <Reveal className="mt-14">
+            <dl className="grid gap-x-10 sm:grid-cols-2">
+              {ui.about.rows.map((r) => (
+                <div key={r.k.es} className="border-t border-line py-5">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(r.k)}</dt>
+                  <dd className="mt-2 text-[17px] font-medium text-white">{t(r.v)}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal className="mt-10">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{t(ui.about.education)}</h3>
+            <ul className="mt-4">
+              {education.map((e) => (
+                <li key={e.title.es} className="flex flex-col gap-1 border-t border-line py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <p className="text-[17px] font-semibold text-white">{t(e.title)}</p>
+                  <p className="shrink-0 font-mono text-[12px] text-muted">
+                    {e.org} · {t(e.meta)}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </div>

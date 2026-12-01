@@ -10,6 +10,8 @@ export const site = {
   github: 'https://github.com/cam-morales',
   linkedin: 'https://www.linkedin.com/in/andresmorales-/',
   timezone: 'America/Bogota',
+  // Ruta del retrato en pixel art dentro de /public. Vacío = no se muestra.
+  portrait: '',
 }
 
 export const ui = {
@@ -29,15 +31,14 @@ export const ui = {
       en: 'I build web applications and AI automations: Python backends, React interfaces and n8n workflows that replace manual work.',
     },
     cta: { es: 'Ver proyectos', en: 'View projects' },
-    available: { es: 'Disponible para trabajar', en: 'Available for work' },
   },
   sections: {
     experience: [{ es: 'Dónde', en: 'Where' }, { es: 'he trabajado.', en: "I've worked." }],
     projects: [{ es: 'Proyectos', en: 'Selected' }, { es: 'seleccionados.', en: 'projects.' }],
     private: [{ es: 'Trabajo', en: 'Private' }, { es: 'privado.', en: 'work.' }],
     more: [{ es: 'Más', en: 'More' }, { es: 'trabajo.', en: 'work.' }],
-    stack: [{ es: 'Con qué', en: 'What I' }, { es: 'trabajo.', en: 'work with.' }],
-    about: [{ es: 'Un poco', en: 'A little bit' }, { es: 'sobre mí.', en: 'about me.' }],
+    stack: [{ es: 'Herramientas', en: 'Tools' }, { es: 'y tecnologías.', en: '& technologies.' }],
+    about: [{ es: 'Quién', en: 'Who' }, { es: 'soy.', en: 'I am.' }],
   },
   privateNote: {
     es: 'Proyectos internos o de clientes. Las imágenes son diagramas propios, sin datos reales; cada uno tiene una ficha con cómo funciona y cómo se desplegó.',
@@ -62,6 +63,8 @@ export const ui = {
     sendEmail: { es: 'Enviar correo', en: 'Send email' },
     backToTop: { es: 'Volver arriba', en: 'Back to top' },
     localTime: { es: 'Hora en Bogotá', en: 'Time in Bogotá' },
+    usedIn: { es: 'Dónde lo usé', en: 'Where I used it' },
+    area: { es: 'Área', en: 'Area' },
   },
   about: {
     text: {
@@ -76,6 +79,7 @@ export const ui = {
       { k: { es: 'Busco', en: 'Looking for' }, v: { es: 'Empleo y proyectos freelance', en: 'Full-time roles and freelance projects' } },
     ],
     education: { es: 'Formación', en: 'Education' },
+    portraitAlt: { es: 'Retrato de Camilo Morales en pixel art', en: 'Pixel art portrait of Camilo Morales' },
   },
   contact: {
     title: { es: 'Escríbeme.', en: 'Get in touch.' },
@@ -433,12 +437,32 @@ export const moreWork: { title: L; body: L }[] = [
   },
 ]
 
-export const stackGroups: { title: L; items: string[] }[] = [
-  { title: { es: 'Backend', en: 'Backend' }, items: ['Python', 'FastAPI', 'Flask', 'SQLAlchemy', 'MySQL', 'APIs REST'] },
-  { title: { es: 'Frontend', en: 'Frontend' }, items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'] },
-  { title: { es: 'Automatización e IA', en: 'Automation & AI' }, items: ['n8n', 'Apify', 'OpenRouter', 'Claude Code'] },
-  { title: { es: 'Mobile', en: 'Mobile' }, items: ['Kotlin', 'Jetpack Compose', 'Room'] },
-  { title: { es: 'Herramientas', en: 'Tools' }, items: ['Git', 'GitHub', 'Docker', 'Bruno', 'Postman', 'Firebase', 'WordPress', 'Figma'] },
+export const stackGroups: { title: L; items: string[]; usedIn: L }[] = [
+  {
+    title: { es: 'Backend', en: 'Backend' },
+    items: ['Python', 'FastAPI', 'Flask', 'SQLAlchemy', 'MySQL', 'APIs REST'],
+    usedIn: { es: 'dapsite, portal de Grupo ACO, plataforma interna', en: 'dapsite, Grupo ACO portal, internal platform' },
+  },
+  {
+    title: { es: 'Frontend', en: 'Frontend' },
+    items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    usedIn: { es: 'dapsite, portal de Grupo ACO, plataforma interna, este portafolio', en: 'dapsite, Grupo ACO portal, internal platform, this portfolio' },
+  },
+  {
+    title: { es: 'Automatización e IA', en: 'Automation & AI' },
+    items: ['n8n', 'Apify', 'OpenRouter', 'Claude Code'],
+    usedIn: { es: 'Agente de prospección, desarrollo de dapsite', en: 'Prospecting agent, dapsite development' },
+  },
+  {
+    title: { es: 'Mobile', en: 'Mobile' },
+    items: ['Kotlin', 'Jetpack Compose', 'Room'],
+    usedIn: { es: 'FinanzasApp', en: 'FinanzasApp' },
+  },
+  {
+    title: { es: 'Herramientas', en: 'Tools' },
+    items: ['Git', 'GitHub', 'Docker', 'Bruno', 'Postman', 'Firebase', 'WordPress', 'Figma'],
+    usedIn: { es: 'Todos los proyectos', en: 'Every project' },
+  },
 ]
 
 export const education: { title: L; org: string; meta: L }[] = [
